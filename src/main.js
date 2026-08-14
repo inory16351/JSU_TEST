@@ -1,5 +1,4 @@
 import { ReactionGame, STATE } from "./game.js";
-import { saveScore, getTop } from "./firebase-service.js";
 
 const screen = document.getElementById("screen");
 const message = document.getElementById("message");
@@ -13,6 +12,17 @@ const retryBtn = document.getElementById("retry-btn");
 
 const RANKING_SIZE = 5;
 let lastMs = null;
+let firebaseServicePromise = null;
+
+// Firebase 연동은 부가 기능(점수 저장/랭킹 조회)이므로, 로드에 실패하더라도
+// 반응속도 측정 자체는 계속 동작해야 한다. 그래서 top-level import 대신
+// 필요한 시점에 동적으로 불러오고 실패를 개별적으로 처리한다.
+function loadFirebaseService() {
+  if (!firebaseServicePromise) {
+    firebaseServicePromise = import("./firebase-service.js");
+  }
+  return firebaseServicePromise;
+}
 
 const game = new ReactionGame({ onStateChange: render });
 
@@ -67,6 +77,7 @@ nicknameForm.addEventListener("submit", async (event) => {
 
   saveStatus.textContent = "저장 중...";
   try {
+    const { saveScore } = await loadFirebaseService();
     await saveScore(nickname, lastMs);
     saveStatus.textContent = "저장 완료!";
     await refreshRanking();
@@ -78,6 +89,7 @@ nicknameForm.addEventListener("submit", async (event) => {
 
 async function refreshRanking() {
   try {
+    const { getTop } = await loadFirebaseService();
     const top = await getTop(RANKING_SIZE);
     rankingList.innerHTML = "";
     top.forEach((entry) => {
