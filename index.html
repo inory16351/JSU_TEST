@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>반응속도 측정</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="screen" class="screen state-idle">
+    <div class="center">
+      <p id="message">클릭해서 시작</p>
+
+      <div id="result-panel" class="hidden">
+        <p id="result-ms" class="result-ms"></p>
+
+        <form id="nickname-form" class="nickname-form">
+          <input id="nickname-input" type="text" maxlength="20" placeholder="닉네임" required />
+          <button type="submit">기록 저장</button>
+        </form>
+        <p id="save-status" class="save-status"></p>
+
+        <div class="ranking">
+          <h2>최고 기록 TOP 5</h2>
+          <ol id="ranking-list"></ol>
+        </div>
+
+        <button id="retry-btn" type="button" class="retry-btn">다시하기</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

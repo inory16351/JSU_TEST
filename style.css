@@ -1,0 +1,112 @@
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  height: 100%;
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
+.screen {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.1s ease-out;
+}
+
+.state-idle,
+.state-waiting {
+  background-color: #1d4ed8;
+}
+
+.state-ready {
+  background-color: #dc2626;
+}
+
+.state-result {
+  background-color: #16a34a;
+  cursor: default;
+}
+
+.state-failed {
+  background-color: #4b5563;
+}
+
+.center {
+  text-align: center;
+  color: #ffffff;
+  padding: 24px;
+  max-width: 420px;
+}
+
+#message {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.hidden {
+  display: none;
+}
+
+.result-ms {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin: 0 0 16px;
+}
+
+.nickname-form {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.nickname-form input {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: none;
+  font-size: 1rem;
+}
+
+.nickname-form button,
+.retry-btn {
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: none;
+  background-color: #ffffff;
+  color: #16a34a;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.save-status {
+  min-height: 1.2em;
+  font-size: 0.9rem;
+}
+
+.ranking {
+  margin: 16px 0;
+  text-align: left;
+  background-color: rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+
+.ranking h2 {
+  font-size: 1rem;
+  margin: 0 0 8px;
+}
+
+.ranking ol {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.retry-btn {
+  margin-top: 8px;
+}
