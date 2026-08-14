@@ -15,7 +15,7 @@
 
 - `index.html`, `style.css` : 화면 UI
 - `src/game.js` : 게임 상태 전이 로직 (idle → waiting → ready → result / failed)
-- `src/firebase-config.js` : Firebase 프로젝트 설정값 (직접 채워야 함)
+- `src/firebase-config.js` : Firebase 프로젝트 설정값 (로컬 실행용, 배포 시에는 GitHub Secrets 값으로 자동 대체됨)
 - `src/firebase-service.js` : `saveScore(nickname, ms)`, `getTop(n)` — 점수 저장/조회 함수
 - `src/main.js` : UI와 게임 로직, Firebase 연동을 연결하는 진입점
 
@@ -32,22 +32,27 @@
 
 1. 프로젝트 개요 화면에서 `</>` (웹 앱 추가) 아이콘을 클릭해 웹 앱을 등록합니다.
 2. 등록 후 나타나는 `firebaseConfig` 객체 값을 복사합니다.
-3. 저장소의 `src/firebase-config.js` 파일을 열어 아래처럼 값을 채워 넣습니다.
 
-```js
-export const firebaseConfig = {
-  apiKey: "실제 값",
-  authDomain: "실제 값",
-  projectId: "실제 값",
-  storageBucket: "실제 값",
-  messagingSenderId: "실제 값",
-  appId: "실제 값",
-};
-```
+> Firebase 웹 설정값(apiKey 포함)은 비밀키가 아니라 공개되어도 되는 클라이언트 식별 정보입니다. 다만 아래 Firestore 보안 규칙으로 실제 접근 권한을 제어해야 합니다. 이 프로젝트에서는 값 관리를 위해 GitHub Secrets를 사용합니다.
 
-> Firebase 웹 설정값(apiKey 포함)은 비밀키가 아니라 공개되어도 되는 클라이언트 식별 정보입니다. 다만 아래 Firestore 보안 규칙으로 실제 접근 권한을 제어해야 합니다.
+### 3. GitHub Secrets 등록 (배포용)
 
-### 3. Firestore 보안 규칙 설정
+저장소 **Settings > Secrets and variables > Actions > New repository secret**에서 아래 6개를 등록합니다. 값은 2번에서 복사한 `firebaseConfig`의 각 필드입니다.
+
+| Secret 이름 | firebaseConfig 필드 |
+| --- | --- |
+| `FIREBASE_API_KEY` | `apiKey` |
+| `FIREBASE_AUTH_DOMAIN` | `authDomain` |
+| `FIREBASE_PROJECT_ID` | `projectId` |
+| `FIREBASE_STORAGE_BUCKET` | `storageBucket` |
+| `FIREBASE_MESSAGING_SENDER_ID` | `messagingSenderId` |
+| `FIREBASE_APP_ID` | `appId` |
+
+등록해두면 배포 워크플로우가 실행될 때마다 이 값들로 `src/firebase-config.js`를 자동 생성해 배포합니다. 저장소 코드에는 실제 값이 커밋되지 않습니다.
+
+로컬에서 실행할 때는 `src/firebase-config.js`를 직접 열어 같은 값을 채워 넣으면 됩니다(이 변경은 커밋하지 않는 것을 권장합니다).
+
+### 4. Firestore 보안 규칙 설정
 
 콘솔의 **Firestore Database > 규칙** 탭에서 아래 규칙을 붙여넣고 게시합니다. 누구나 기록을 저장(생성)하고 랭킹을 조회(읽기)할 수 있지만, 기존 기록을 수정하거나 삭제할 수는 없고, 저장되는 값의 형태도 검증합니다.
 
@@ -88,4 +93,4 @@ npx serve .
 python3 -m http.server
 ```
 
-`src/firebase-config.js`에 실제 값을 채워 넣기 전까지는 게임 진행(반응 속도 측정)은 정상 동작하지만, 기록 저장/랭킹 조회는 실패합니다.
+`src/firebase-config.js`에 실제 값을 채워 넣기 전까지는(또는 GitHub Secrets 미등록 상태로 배포된 경우) 게임 진행(반응 속도 측정)은 정상 동작하지만, 기록 저장/랭킹 조회는 실패합니다.
