@@ -41,12 +41,12 @@
 
 | Secret 이름 | firebaseConfig 필드 |
 | --- | --- |
-| `FIREBASE_API_KEY` | `apiKey` |
-| `FIREBASE_AUTH_DOMAIN` | `authDomain` |
-| `FIREBASE_PROJECT_ID` | `projectId` |
-| `FIREBASE_STORAGE_BUCKET` | `storageBucket` |
-| `FIREBASE_MESSAGING_SENDER_ID` | `messagingSenderId` |
-| `FIREBASE_APP_ID` | `appId` |
+| `VITE_FIREBASE_API_KEY` | `apiKey` |
+| `VITE_FIREBASE_AUTH_DOMAIN` | `authDomain` |
+| `VITE_FIREBASE_PROJECT_ID` | `projectId` |
+| `VITE_FIREBASE_STORAGE_BUCKET` | `storageBucket` |
+| `VITE_FIREBASE_MESSAGING_SENDER_ID` | `messagingSenderId` |
+| `VITE_FIREBASE_APP_ID` | `appId` |
 
 등록해두면 배포 워크플로우가 실행될 때마다 이 값들로 `src/firebase-config.js`를 자동 생성해 배포합니다. 저장소 코드에는 실제 값이 커밋되지 않습니다.
 
